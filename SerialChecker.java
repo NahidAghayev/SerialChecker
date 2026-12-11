@@ -20,5 +20,24 @@ public class SerialChecker {
     }
 
     public static void main(String[] args) throws Exception {
+        BufferedReader in = new BufferedReader(new InputStreamReader(System.in));
+        List<Op> ops = new ArrayList<>();
+        int txCount = 0;
+
+        String line;
+        while ((line = in.readLine()) != null) {
+            line = line.trim();
+            if (line.isEmpty()) continue;
+            if (line.equalsIgnoreCase("T")) {
+                txCount++;
+                continue;
+            }
+            String[] parts = line.split(",");
+            int time = Integer.parseInt(parts[0].trim());
+            String op = parts[1].trim().toUpperCase();
+            String item = op.substring(op.indexOf('(') + 1, op.indexOf(')')).trim();
+            boolean isWrite = op.startsWith("W");
+            ops.add(new Op(txCount - 1, time, isWrite, item));
+        }
     }
 }
