@@ -39,5 +39,17 @@ public class SerialChecker {
             boolean isWrite = op.startsWith("W");
             ops.add(new Op(txCount - 1, time, isWrite, item));
         }
+
+        boolean[][] edge = new boolean[txCount][txCount];
+        for (Op a : ops) {
+            for (Op b : ops) {
+                if (a.tx != b.tx
+                        && a.time < b.time
+                        && a.item.equals(b.item)
+                        && (a.isWrite || b.isWrite)) {
+                    edge[a.tx][b.tx] = true;
+                }
+            }
+        }
     }
 }
