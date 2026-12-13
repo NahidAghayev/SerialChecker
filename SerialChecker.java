@@ -51,5 +51,26 @@ public class SerialChecker {
                 }
             }
         }
+
+        System.out.print(hasCycle(edge) ? "0" : "1");
+    }
+
+    static boolean hasCycle(boolean[][] edge) {
+        int[] state = new int[edge.length];
+        for (int i = 0; i < edge.length; i++) {
+            if (state[i] == 0 && dfs(i, edge, state)) return true;
+        }
+        return false;
+    }
+
+    static boolean dfs(int u, boolean[][] edge, int[] state) {
+        state[u] = 1;
+        for (int v = 0; v < edge.length; v++) {
+            if (!edge[u][v]) continue;
+            if (state[v] == 1) return true;
+            if (state[v] == 0 && dfs(v, edge, state)) return true;
+        }
+        state[u] = 2;
+        return false;
     }
 }
